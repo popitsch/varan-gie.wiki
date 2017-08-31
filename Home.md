@@ -58,11 +58,11 @@ _Note: Update the -Xmx parameter in the startup shell script to reserve more mem
 
 ![VARAN datamodel](https://github.com/popitsch/varan-gie/raw/master/VARAN-GIE-Datamodel.png "VARAN datamodel")
 
-VARAN **datasets** are organized in **categories** and may contain multiple named **versions**. Versions may be associated with arbitrary **custom annotation** fields (key/value pairs) for annotating genomic intervals (default attributes include name, score, strand and color as defined in the BED standard). Each dataset version is associated with an arbitrary number of **layers** (there is always one mandatory "main" layer) that contain the actual genomic intervals. Intervals in a layer are non-overlapping ("segments"), creation of an interval set containing overlapping intervals can be achieved by defining multiple layers and merging the sets when exporting from VARAN-GIE. 
+VARAN **datasets** are organized in **categories** and may contain multiple named **versions**. Versions may be associated with arbitrary **custom annotation** fields (key/value pairs) for annotating genomic intervals (default attributes include name, score, strand and color as defined in the BED standard). Each dataset version is associated with an arbitrary number of **layers** (there is always one mandatory "main" layer) that contain the actual **genomic intervals**. Intervals in a layer are non-overlapping. Creation of an interval set with overlapping intervals can be achieved by defining multiple layers and merging them when exporting from VARAN. 
 
 ## VARAN Key Mappings
 
-The following shortcut key combinations can be used in VARAN-GIE:
+The following shortcut key combinations can be used in VARAN (see "About" menu):
 
 |Key|Mapping|
 |---|-----|
