@@ -46,7 +46,7 @@ _Note: Update the -Xmx parameter in the startup shell script to reserve more mem
 * **Autosave, versioning and "undo" functionalities**
 
 
-## Screenshot
+## Example Screenshot
 
 ![VARAN screenshot showing 3 windows:](https://github.com/popitsch/varan-gie/raw/master/README.GIE.png "VARAN screenshot")
 
