@@ -1,4 +1,14 @@
 # VARAN-GIE: An IGV extension for the annotation of genomic intervals. 
+
+## Installation
+
+1. Download and unzip the release archive
+2. Start VARAN-GIE with the respective shell script or by directly running the (executable) JAR file
+
+_Note: VARAN-GIE will create a subdirectory "gie" in your IGV home directory (usually in ~/igv) where it will store all GIE-related files_
+
+_Note: Update the -Xmx parameter in the startup shell script to reserve more memory for VARAN-GIE (default: 3GB)_
+
 	
 ## Introduction
 	
@@ -31,15 +41,6 @@ Core functionality of VARAN includes:
 * **Autosave, versioning and "undo" functionalities**
 
 VARAN was developed at the [Children's Cancer Research Institute (CCRI)](http://science.ccri.at/) where we have used it in several projects (e.g., for curating CNV calls coming out of bioinformatics pipelines or for visualizing and editing data in a gene panel project).
-
-## Installation
-
-# Download and unzip the release archive
-# Start VARAN-GIE with the respective shell script or by directly running the (executable) JAR file
-
-_Note: VARAN-GIE will create a subdirectory "gie" in your IGV home directory (usually in ~/igv) where it will store all GIE-related files_
-
-_Note: Update the -Xmx parameter in the startup shell script to reserve more memory for VARAN-GIE (default: 3GB)_
 
 
 ## Screenshot
