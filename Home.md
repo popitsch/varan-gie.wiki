@@ -34,10 +34,11 @@ VARAN was developed at the [Children's Cancer Research Institute (CCRI)](http://
 
 ## Installation
 
-* Download and unzip the release archive
-* Start VARAN-GIE with the respective shell script or by directly running the (executable) JAR file
+# Download and unzip the release archive
+# Start VARAN-GIE with the respective shell script or by directly running the (executable) JAR file
 
 _Note: VARAN-GIE will create a subdirectory "gie" in your IGV home directory (usually in ~/igv) where it will store all GIE-related files_
+
 _Note: Update the -Xmx parameter in the startup shell script to reserve more memory for VARAN-GIE (default: 3GB)_
 
 
