@@ -18,7 +18,7 @@ Application scenarios for VARAN-GIE include
 
 _Note: VARAN-GIE will create a subdirectory "gie" in your IGV home directory (usually in ~/igv) where it will store all GIE-related files_
 
-_Note: Update the -Xmx parameter in the startup shell script to reserve more memory for VARAN-GIE (default: 3GB)_
+_Note: Update the -Xmx parameter in the startup shell script to reserve more memory for VARAN-GIE_
 
 	
 ## Core Functionality
@@ -54,9 +54,15 @@ _Note: Update the -Xmx parameter in the startup shell script to reserve more mem
 * The upper window in the foreground shows all datasets in the "Example" category known to the running VARAN instance. The first dataset ("p003") has 2 different versions, the second one ("p001") is currently loaded. 
 * The lower window in the foreground shows the two intervals that are currently stored in layer "2A".
 
+## VARAN datamodel
 
+![VARAN datamodel](https://github.com/popitsch/varan-gie/raw/master/VARAN-GIE-Datamodel.png "VARAN datamodel")
+
+VARAN **datasets** are organized in **categories** and may contain multiple named **versions** that may be associated with arbitrary **custom annotation** fields (key/value pairs). Each dataset version is associated with an arbitrary number of **layers** (there is always one mandatory "main" layer) that contain non-overlapping genomic intervals ("segments"). 
 
 ## VARAN Key Mappings
+
+The following shortcut key combinations can be used in VARAN-GIE:
 
 |Key|Mapping|
 |---|-----|
