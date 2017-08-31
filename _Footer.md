@@ -1,0 +1,1 @@
+VARAN was developed at the Children's Cancer Research Institute (CCRI) where we have used it in several projects (e.g., for curating CNV calls coming out of bioinformatics pipelines or for visualizing and editing data in a gene panel project).
