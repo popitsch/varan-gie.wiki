@@ -52,7 +52,7 @@ _Note: Update the -Xmx parameter in the startup shell script to reserve more mem
 
 ## Example Screenshot
 
-![VARAN screenshot showing 3 windows:](https://github.com/popitsch/varan-gie/raw/master/README.GIE.png "VARAN screenshot")
+![VARAN screenshot showing 3 windows:](https://raw.githubusercontent.com/popitsch/varan-gie/master/gieweb/screenshot1.png "VARAN screenshot")
 
 * The main IGV window in the background shows the data for two SNP array datasets (2A and 2B) that were created by a bioinformatics pipeline that extracts and analyses BAF and LogR signals and predicts CNV segments from these data. The fragmented output from this pipeline ("Segments" tracks) was curated using VARAN's interval editing functionality, resulting in two segments (a gain and a loss) for datasets 2A. The segements are indicated by the blue and red bars above the data tracks and in the "2A" track.
 * The upper window in the foreground shows all datasets in the "Example" category known to the running VARAN instance. The first dataset ("p003") has 2 different versions, the second one ("p001") is currently loaded. 
