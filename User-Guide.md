@@ -1,3 +1,5 @@
+This document describes the basic functionality of VARAN-GIE, an editing extension to the popular IGV genome browser. We recommended to start with the core data model to understand how VARAN organizes its data and then read about the various editing functionality while in parallel trying them out in a running VARAN instance.
+
 ### VARAN data model
 ![VARAN datamodel](https://github.com/popitsch/varan-gie/raw/master/VARAN-GIE-Datamodel.png "VARAN datamodel")
 
