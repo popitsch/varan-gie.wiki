@@ -4,7 +4,7 @@ VARAN-GIE (aka "VARAN") is a *branch* of [Broad's popular Integrative Genomics V
 It *extends* the IGV by adding **functionality to create, edit and annotate sets of genomic intervals**.
 By this, VARAN supports an integrative approach to viewing and annotating large genomic data sets. 
 
-**VARAN usage is described in the [User Guide](User Guide).**
+**VARAN usage is described in the [[User Guide|User Guide]].**
 
 Application scenarios for VARAN-GIE include
 
