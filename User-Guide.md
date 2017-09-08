@@ -3,7 +3,7 @@ This document describes the basic functionality of VARAN-GIE, an editing extensi
 ***
 
 ## VARAN data model
-![VARAN datamodel](https://github.com/popitsch/varan-gie/raw/master/VARAN-GIE-Datamodel.png "VARAN datamodel")
+![VARAN datamodel](https://raw.githubusercontent.com/popitsch/varan-gie/master/gieweb/datamodel.png "VARAN datamodel")
 
 VARAN **datasets** are organized in **categories** and may contain multiple named **versions**. Versions may be associated with arbitrary **custom annotation** fields (key/value pairs) for annotating genomic intervals (default attributes include name, score, strand and color as defined in the BED standard). Each dataset version is associated with an arbitrary number of **layers** (there is always one mandatory "main" layer) that contain the actual **genomic intervals**. Intervals in a layer are non-overlapping. Creation of an interval set with overlapping intervals can be achieved by defining multiple layers and merging them when exporting from VARAN. 
 
