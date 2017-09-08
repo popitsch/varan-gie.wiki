@@ -4,6 +4,8 @@ VARAN-GIE (aka "VARAN") is a *branch* of [Broad's popular Integrative Genomics V
 It *extends* the IGV by adding **functionality to create, edit and annotate sets of genomic intervals**.
 By this, VARAN supports an integrative approach to viewing and annotating large genomic data sets. 
 
+**VARAN usage is described in the [User Guide](User Guide).**
+
 Application scenarios for VARAN-GIE include
 
 * Manual curation of genomic annotations, e.g., gene lists, CNV or SV calls, novel transcripts
@@ -56,43 +58,10 @@ _Note: Update the -Xmx parameter in the startup shell script to reserve more mem
 * The upper window in the foreground shows all datasets in the "Example" category known to the running VARAN instance. The first dataset ("p003") has 2 different versions, the second one ("p001") is currently loaded. 
 * The lower window in the foreground shows the two intervals that are currently stored in layer "2A".
 
-## VARAN datamodel
-
-![VARAN datamodel](https://github.com/popitsch/varan-gie/raw/master/VARAN-GIE-Datamodel.png "VARAN datamodel")
-
-VARAN **datasets** are organized in **categories** and may contain multiple named **versions**. Versions may be associated with arbitrary **custom annotation** fields (key/value pairs) for annotating genomic intervals (default attributes include name, score, strand and color as defined in the BED standard). Each dataset version is associated with an arbitrary number of **layers** (there is always one mandatory "main" layer) that contain the actual **genomic intervals**. Intervals in a layer are non-overlapping. Creation of an interval set with overlapping intervals can be achieved by defining multiple layers and merging them when exporting from VARAN. 
-
-## VARAN Key Mappings
-
-The following shortcut key combinations can be used in VARAN (see "About" menu):
-
-|Key|Mapping|
-|---|-----|
-|CTRL-ALT-A|Add region (hold CTRL to merge new region with all overlapping)|
-|CTRL-ALT-C|Clip region|
-|CTRL-ALT-M|Merge visible/selected regions|
-|CTRL-ALT-D|Delete visible/selected regions|
-|CTRL-ALT-R|Save and reload BED track|
-|CTRL-F|Next (downstream) region|
-|CTRL-B|Previous (upstream) region|
-|CTRL-Z|Undo last action|
-|CTRL-C|Copy region coordinates|
-|CTRL-H|Show/hide reference lines|
-|CTRL-#|Switch to layer (#=1..9)|
-
-	
-## IGV modifications and bugfixes
-
-VARAN also includes several bugfixes and other extensions of the branched IGV version:
-* "Load session" allows to extend/merge current session.
-* Overlay track handling: track context menu allows to set windowing function and height for overlay tracks; configured renderer of overlay-tracks is kept when session is saved
-* Proper UTF-8 encoding of session XML.
-* Many smaller bugfixes (see commit logs for details)
-
 ## Roadmap for next version
 
-* Enable filtering interval lists by name, chrom, etc.
-* Automated merging support
+* Enable filtering interval lists by name, chrom, etc. + fulltext search/filtering 
+* Improved support for automated interval merging 
 * Improved statistics and overview graphs
 * Improve undo to also support interval edits (currently only additions/removals of intervals are tracked)
 * http(s) URI support
