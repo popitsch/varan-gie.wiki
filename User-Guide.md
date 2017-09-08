@@ -18,6 +18,14 @@ VARAN **datasets** are organized in **categories** and may contain multiple name
     * Endpoints can be shifted using "relative coordinates" such as "+1000", "-50"
 * Interval attributes (name, score, strand, color and custom attributes) can be entered in the "Genomic Intervals" table which also supports to set values of multiple selected intervals. _NOTE: to remove a color selection from an interval, close the color selection dialog without pressing one of the buttons_
 
+## Custom Annotations
+
+* VARAN intervals can be annotated by arbitrary key/value pairs (custom annotations). Custom annotations are dataset version specific and are inherited by all data layers. Values are arbitrary strings that can, e.g., later be processed by downstream analysis pipelines. 
+* Values for multiple intervals can be set by selecting them in the intervals table and selecting "Set XXX" from the context menu. Then one may input a fixed value or use on of the following special values:
+    * "ATTR <attr>": this will copy values from the <attr> attribute
+    * "PRE <prefix>": add <prefix> to all values
+    * "POST <postfix>": add <postfix> to all values
+
 ## Interval Import / Export
 
 * Intervals can be imported into the current layer via the "Import Intervals" dialog that allows loading text files or copy/pasting interval coordinates from external sources (such as spreadsheets or scientific papers). Intervals can be specified in the compact "chr:start-stop" notation or in a BED-like format separated by tabs. Logical names such as "qter" are also supported (see above).
@@ -25,6 +33,15 @@ VARAN **datasets** are organized in **categories** and may contain multiple name
 
 ## Dataset Import / Export
 
+* Datasets can be exported/archived by clicking on the respective disk icon in the datasets table. Datasets will be exported as ZIP files containing all required configuration files for this dataset but not including any genomics data files. ZIP files are usually very small (few kb) and can, e.g., be sent via email.
+* Dataset import can be done via the "Import Datasets" dialog. When importing datasets that were configured ion a different machine, VARAN will
+    * Check whether the referenced genome (id) is available in the local IGV instance. If not, users will be asked to select the respective genome id from the list of installed genomes.
+    * Check for each referenced data file whether it is accessible on the local system. If there are "broken" links, VARAN will display a dialog that enables users to fix such links either by manually selecting the respective data file on the local system or by using a simple find/replace mechanism to update all broken file paths (an example application is to replace a drive letter)
+
+## Interval Statistics
+
+* The Statistics dialog shows per-chromosome statistics for the currently selected layer. Breakpoint counts are calculated by counting all interval endpoints that are within (0,chrlen) 
+* Here, VARAN displays only the canonical chromosomes for hg19.
 
 ## Other Functionality / IGV extensions
 
