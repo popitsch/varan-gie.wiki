@@ -2,12 +2,12 @@ This document describes the basic functionality of VARAN-GIE, an editing extensi
 
 ***
 
-### VARAN data model
+## VARAN data model
 ![VARAN datamodel](https://github.com/popitsch/varan-gie/raw/master/VARAN-GIE-Datamodel.png "VARAN datamodel")
 
 VARAN **datasets** are organized in **categories** and may contain multiple named **versions**. Versions may be associated with arbitrary **custom annotation** fields (key/value pairs) for annotating genomic intervals (default attributes include name, score, strand and color as defined in the BED standard). Each dataset version is associated with an arbitrary number of **layers** (there is always one mandatory "main" layer) that contain the actual **genomic intervals**. Intervals in a layer are non-overlapping. Creation of an interval set with overlapping intervals can be achieved by defining multiple layers and merging them when exporting from VARAN. 
 
-### Basic Editing Functions
+## Basic Editing Functions
 
 * Intervals can be added/clipped/merged to the current layer by clicking the red/blue/green VARAN icons (or using the keyboard shortcuts) and then clicking directly on loaded IGV tracks to define left and right endpoint. 
 * Intervals of the current layer are displayed in the top panel of IGV an clicking an interval will open a context menu that enables, e.g., the upstream/downstream extension intervals by x bases
@@ -18,15 +18,15 @@ VARAN **datasets** are organized in **categories** and may contain multiple name
     * Endpoints can be shifted using "relative coordinates" such as "+1000", "-50"
 * Interval attributes (name, score, strand, color and custom attributes) can be entered in the "Genomic Intervals" table which also supports to set values of multiple selected intervals. _NOTE: to remove a color selection from an interval, close the color selection dialog without pressing one of the buttons_
 
-### Interval Import / Export
+## Interval Import / Export
 
 * Intervals can be imported into the current layer via the "Import Intervals" dialog that allows loading text files or copy/pasting interval coordinates from external sources (such as spreadsheets or scientific papers). Intervals can be specified in the compact "chr:start-stop" notation or in a BED-like format separated by tabs. Logical names such as "qter" are also supported (see above).
 * Intervals of one or multiple layers can be exported via the "Export intervals" dialog. VARAN supports export in UCSC's BED format or as tab-separated value files that can be loaded into spreadsheet programs such as EXCEL. Interval sets from multiple selected layers will be merged, the output is coordinate sorted.
 
-### Dataset Import / Export
+## Dataset Import / Export
 
 
-### Other Functionality / IGV extensions
+## Other Functionality / IGV extensions
 
 * "Load session" allows to extend/merge current session which enables users to quickly load multiple igv session in parallel
 * VARAN enables users to adda data grid to IGV data tracks. The grid spacing can be configured via the track context menu, grids are always centered on the "mid" value of the configured data range.
@@ -35,7 +35,7 @@ VARAN **datasets** are organized in **categories** and may contain multiple name
 * VARAN includes several bug fixes of the branched IGV version, see commit logs for details.
 
 
-### VARAN Key Mappings
+## VARAN Key Mappings
 
 The following shortcut key combinations can be used in VARAN (see "About" menu):
 
