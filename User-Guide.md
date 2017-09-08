@@ -21,3 +21,11 @@ VARAN **datasets** are organized in **categories** and may contain multiple name
 * Intervals can be imported into the current layer via the "Import Intervals" dialog that allows loading text files or copy/pasting interval coordinates from external sources (such as spreadsheets or scientific papers). Intervals can be specified in the compact "chr:start-stop" notation or in a BED-like format separated by tabs. Logical names such as "qter" are also supported (see above).
 * Intervals of one or multiple layers can be exported via the "Export intervals" dialog. VARAN supports export in UCSC's BED format or as tab-separated value files that can be loaded into spreadsheet programs such as EXCEL. Interval sets from multiple selected layers will be merged, the output is coordinate sorted.
 
+### Dataset Import / Export
+
+
+### Other Functionality / IGV extensions
+
+* VARAN enables users to decide whether thy want to unload or keep all data when loading an IGV session. This enables users to quickly load multiple igv session in parallel
+* VARAN enables users to adda data grid to IGV data tracks. The grid spacing can be configured via the track context menu, grids are always centered on the "mid" value of the configured data range.
+* VARAN fixes several smaller IGV bugs, see commit logs for details.
