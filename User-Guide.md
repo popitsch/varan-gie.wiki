@@ -1,5 +1,7 @@
 This document describes the basic functionality of VARAN-GIE, an editing extension to the popular IGV genome browser. We recommended to start with the core data model to understand how VARAN organizes its data and then read about the various editing functionality while in parallel trying them out in a running VARAN instance.
 
+***
+
 ### VARAN data model
 ![VARAN datamodel](https://github.com/popitsch/varan-gie/raw/master/VARAN-GIE-Datamodel.png "VARAN datamodel")
 
@@ -26,6 +28,33 @@ VARAN **datasets** are organized in **categories** and may contain multiple name
 
 ### Other Functionality / IGV extensions
 
-* VARAN enables users to decide whether thy want to unload or keep all data when loading an IGV session. This enables users to quickly load multiple igv session in parallel
+* "Load session" allows to extend/merge current session which enables users to quickly load multiple igv session in parallel
 * VARAN enables users to adda data grid to IGV data tracks. The grid spacing can be configured via the track context menu, grids are always centered on the "mid" value of the configured data range.
-* VARAN fixes several smaller IGV bugs, see commit logs for details.
+* Overlay track handling: track context menu allows to set windowing function and height for overlay tracks; configured renderer of overlay-tracks is kept when session is saved
+* Proper UTF-8 encoding of session XML.
+* VARAN includes several bug fixes of the branched IGV version, see commit logs for details.
+
+
+### VARAN Key Mappings
+
+The following shortcut key combinations can be used in VARAN (see "About" menu):
+
+|Key|Mapping|
+|---|-----|
+|CTRL-ALT-A|Add region (hold CTRL to merge new region with all overlapping)|
+|CTRL-ALT-C|Clip region|
+|CTRL-ALT-M|Merge visible/selected regions|
+|CTRL-ALT-D|Delete visible/selected regions|
+|CTRL-ALT-R|Save and reload BED track|
+|CTRL-F|Next (downstream) region|
+|CTRL-B|Previous (upstream) region|
+|CTRL-Z|Undo last action|
+|CTRL-C|Copy region coordinates|
+|CTRL-H|Show/hide reference lines|
+|CTRL-#|Switch to layer (#=1..9)|
+
+***
+
+## About
+
+VARAN was developed at the [Children's Cancer Research Institute (CCRI)](http://science.ccri.at/) where we have used it in several projects (e.g., for curating CNV calls coming out of bioinformatics pipelines or for visualizing and editing data in a gene panel project).
