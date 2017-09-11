@@ -46,7 +46,7 @@ VARAN **datasets** are organized in **categories** and may contain multiple name
 ## Other Functionality / IGV extensions
 
 * "Load session" allows to extend/merge current session which enables users to quickly load multiple igv session in parallel
-* VARAN enables users to adda data grid to IGV data tracks. The grid spacing can be configured via the track context menu, grids are always centered on the "mid" value of the configured data range.
+* VARAN enables users to add data grids to IGV data tracks. The grid spacing can be configured via the track context menu, grids are always centered on the "mid" value of the configured data range.
 * Overlay track handling: track context menu allows to set windowing function and height for overlay tracks; configured renderer of overlay-tracks is kept when session is saved
 * Proper UTF-8 encoding of session XML.
 * VARAN includes several bug fixes of the branched IGV version, see commit logs for details.
