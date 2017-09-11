@@ -26,10 +26,16 @@ VARAN **datasets** are organized in **categories** and may contain multiple name
     * "PRE <prefix>": add <prefix> to all values
     * "POST <postfix>": add <postfix> to all values
 
+## Dataset organization
+
+* Datasets can be organized in arbitrary "categories", the dataset view can be filtered for these category tags.
+* Dataset versions can be added by clicking the "Add Dataset Version" button which will copy the currently selected one.
+* Datasets and Layers have full-text descriptions that can be attached to exported files (see below)
+
 ## Interval Import / Export
 
 * Intervals can be imported into the current layer via the "Import Intervals" dialog that allows loading text files or copy/pasting interval coordinates from external sources (such as spreadsheets or scientific papers). Intervals can be specified in the compact "chr:start-stop" notation or in a BED-like format separated by tabs. Logical names such as "qter" are also supported (see above).
-* Intervals of one or multiple layers can be exported via the "Export intervals" dialog. VARAN supports export in UCSC's BED format or as tab-separated value files that can be loaded into spreadsheet programs such as EXCEL or statistics tools such as R. Interval sets from multiple selected layers will be merged, the output is coordinate sorted, data headers and descriptions are optional.
+* Intervals of one or multiple layers can be exported via the "Export intervals" dialog. VARAN supports export in UCSC's BED format or as tab-separated value (TSV) files that can be loaded into spreadsheet programs such as EXCEL or statistics tools such as R. Interval sets from multiple selected layers will be merged, the output is coordinate sorted, data headers and descriptions are optional.
 
 ## Dataset Import / Export
 
