@@ -1,4 +1,4 @@
-This document describes the basic functionality of VARAN-GIE, an editing extension to the popular IGV genome browser. We recommended to start with the core data model to understand how VARAN organizes its data and then read about the various editing functionality while in parallel trying them out in a running VARAN instance.
+This document describes the basic functionality of VARAN-GIE ("VARAN"), an editing extension to the popular IGV genome browser. We recommended to start with the core data model to understand how VARAN organizes its data and then read about the various editing functionality while in parallel trying them out in a running VARAN instance.
 
 ***
 
@@ -9,10 +9,12 @@ VARAN **datasets** are organized in **categories** and may contain multiple name
 
 ## Basic Editing Functions
 
-* Intervals can be added/clipped/merged to the current layer by clicking the red/blue/green VARAN icons (or using the keyboard shortcuts) and then clicking directly on loaded IGV tracks to define left and right endpoint. 
-* Intervals of the current layer are displayed in the top panel of IGV an clicking an interval will open a context menu that enables, e.g., the upstream/downstream extension intervals by x bases
-* Intervals can also be added by right-clicking intervals in a IGV feature track (e.g., a loaded BED file or the RefSeq annotation track) and selecting "Add to GIE...". "Add all visible to GIE" will add all intervals of this track that are currently visible in IGV.
+* Intervals can be added/clipped/merged to the currently selected layer by clicking the red/blue/green VARAN icons (or using the keyboard shortcuts) and then clicking directly on loaded IGV tracks to define left and right endpoint. 
+* Intervals of the currently selected layer are displayed in the top panel of IGV an clicking an interval will open a context menu that enables, e.g., the upstream/downstream extension intervals by x bases, editing interval meta-data such as name, score, strand or merging with upstream/downstream intervals.
+* Additionally, VARAN will automatically create a BED-track for each layer of the currently selected dataset version and will display them at the bottom of the IGV track list (red background color).
+* Intervals can also be added/removed by right-clicking intervals in a IGV feature track (e.g., a loaded BED file) and selecting "Add to VARAN...". "Add all visible to VARAN" will add all intervals of this track that are currently visible in IGV.
 * Interval endpoints or widths can directly be edited in the "Genomic Intervals" table.
+    * Values can be directly edited in the table cells. Selecting (including multi-select) and right-clicking rows will display a context menu with additional editing possibilities.
     * Telomeric coordinates can be entered by using the logical names "**pter**" (interpreted as genomic coordinate "0") and "**qter**"(interpreted as chromosome length/rightmost coordinate). 
     * Interval widths can be entered using unit multiple such as "10kb", "5mb", "1gb", ...
     * Endpoints can be shifted using "relative coordinates" such as "+1000", "-50"
