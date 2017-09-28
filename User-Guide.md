@@ -28,6 +28,21 @@ VARAN **datasets** are organized in **categories** and may contain multiple name
     * "PRE <prefix>": add <prefix> to all values
     * "POST <postfix>": add <postfix> to all values
 
+## Interval Table Filtering
+
+* VARAN supports user-specific filtering of the "Genomic Intervals" table. Filters are specified by clicking the "Filter button" and applied only if the "Filter Intervals" checkbox is checked.
+* The filter "Scope" defines which part of the genome is considered
+    * "Genome": the whole genome
+    * "Chr": the currently displayed chromosome
+    * "Visible": the genomic regions currently visible in IGV
+* Attribute filters are applied to each interval and filter based on specified thresholds. 
+    * Supported operators are "=", ">", "<", ">=", "<=", "!="(not equal), "&&" (bit set), "^^" (bit unset)
+    * All attributes (including custom ones) can be used. Custom attribute are treated as "String" attributes which is why only "=" and "!=" operators should be used for those.
+    * All configured filters are applied sequentially (logical conjunction).
+    * Example filters
+        * Scope=GENOME, "Chr!=X", "Chr!=Y", "Width>10kb": show all autosomal segments longer than 10kb.
+        * Scope=Chromosome, "CN=1": Show all copynumber=1 segments on the currently cisible chromosome (where CN is a custom attribute)
+
 ## Dataset organization
 
 * Datasets can be organized in arbitrary "categories", the dataset view can be filtered for these category tags.
