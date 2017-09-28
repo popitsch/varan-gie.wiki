@@ -16,7 +16,7 @@ VARAN **datasets** are organized in **categories** and may contain multiple name
 * Interval endpoints or widths can directly be edited in the "Genomic Intervals" table.
     * Values can be directly edited in the table cells. Selecting (including multi-select) and right-clicking rows will display a context menu with additional editing possibilities.
     * Telomeric coordinates can be entered by using the logical names "**pter**" (interpreted as genomic coordinate "0") and "**qter**"(interpreted as chromosome length/rightmost coordinate). 
-    * Interval widths can be entered using unit multiple such as "10kb", "5mb", "1gb", ...
+    * Interval widths can be entered using unit multiples such as "10kb", "5mb", "1gb", ...
     * Endpoints can be shifted using "relative coordinates" such as "+1000", "-50"
 * Interval attributes (name, score, strand, color and custom attributes) can be entered in the "Genomic Intervals" table which also supports to set values of multiple selected intervals. _NOTE: to remove a color selection from an interval, close the color selection dialog without pressing one of the buttons_
 
@@ -24,9 +24,9 @@ VARAN **datasets** are organized in **categories** and may contain multiple name
 
 * VARAN intervals can be annotated by arbitrary key/value pairs (custom annotations). Custom annotations are data layer specific. Values are arbitrary strings that can, e.g., later be processed by downstream analysis pipelines. 
 * Values for multiple intervals can be set by selecting them in the intervals table and selecting "Set XXX" from the context menu. Then one may input a fixed value or use on of the following special values:
-    * "ATTR <attr>": this will copy values from the <attr> attribute
-    * "PRE <prefix>": add <prefix> to all values
-    * "POST <postfix>": add <postfix> to all values
+    * "ATTR [attr]": this will copy values from the [attr] attribute
+    * "PRE [prefix]": add a prefix to all values
+    * "POST [postfix]": add a postfix to all values
 
 ## Interval Table Filtering And Sorting
 
@@ -60,7 +60,7 @@ VARAN **datasets** are organized in **categories** and may contain multiple name
 * Datasets can be exported/archived by clicking on the respective disk icon in the datasets table. Datasets will be exported as ZIP files containing all required configuration files for this dataset but not including any genomics data files. ZIP files are usually very small (few kb) and can, e.g., be sent via email.
 * Dataset import can be done via the "Import Datasets" dialog. When importing datasets that were configured ion a different machine, VARAN will
     * Check whether the referenced genome (id) is available in the local IGV instance. If not, users will be asked to select the respective genome id from the list of installed genomes.
-    * Check for each referenced data file whether it is accessible on the local system. If there are "broken" links, VARAN will display a dialog that enables users to fix such links either by manually selecting the respective data file on the local system or by using a simple find/replace mechanism to update all broken file paths (an example application is to replace a drive letter)
+    * Check for each referenced data file whether it is accessible on the local system. If there are "broken" links, VARAN will display a dialog that enables users to fix such links either by manually selecting the respective data file on the local system or by using a simple find/replace mechanism to update all broken file paths (an example application is to replace a drive letter in all file paths)
 
 ## Interval Statistics
 
