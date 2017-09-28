@@ -44,6 +44,7 @@ VARAN **datasets** are organized in **categories** and may contain multiple name
         * Scope=GENOME, "Chr!=X", "Chr!=Y", "Width>10kb": show all autosomal segments longer than 10kb.
         * Scope=Chromosome, "CN=1": Show all copynumber=1 segments on the currently cisible chromosome (where CN is a custom attribute)
 * The "Genomic Intervals" table can be sorted by clicking the table headers. Restore the default genomic order by reloading the dataset.
+* Columns can also be rearranged via drag-and-drop which is, e.g., useful to define the column order for copy+pasting from this table to a spreadsheet application.
 
 ## Dataset organization
 
