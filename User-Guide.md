@@ -22,13 +22,13 @@ VARAN **datasets** are organized in **categories** and may contain multiple name
 
 ## Custom Annotations
 
-* VARAN intervals can be annotated by arbitrary key/value pairs (custom annotations). Custom annotations are dataset version specific and are inherited by all data layers. Values are arbitrary strings that can, e.g., later be processed by downstream analysis pipelines. 
+* VARAN intervals can be annotated by arbitrary key/value pairs (custom annotations). Custom annotations are data layer specific. Values are arbitrary strings that can, e.g., later be processed by downstream analysis pipelines. 
 * Values for multiple intervals can be set by selecting them in the intervals table and selecting "Set XXX" from the context menu. Then one may input a fixed value or use on of the following special values:
     * "ATTR <attr>": this will copy values from the <attr> attribute
     * "PRE <prefix>": add <prefix> to all values
     * "POST <postfix>": add <postfix> to all values
 
-## Interval Table Filtering
+## Interval Table Filtering And Sorting
 
 * VARAN supports user-specific filtering of the "Genomic Intervals" table. Filters are specified by clicking the "Filter button" and applied only if the "Filter Intervals" checkbox is checked.
 * The filter "Scope" defines which part of the genome is considered
@@ -42,6 +42,7 @@ VARAN **datasets** are organized in **categories** and may contain multiple name
     * Example filters
         * Scope=GENOME, "Chr!=X", "Chr!=Y", "Width>10kb": show all autosomal segments longer than 10kb.
         * Scope=Chromosome, "CN=1": Show all copynumber=1 segments on the currently cisible chromosome (where CN is a custom attribute)
+* The "Genomic Intervals" table can be sorted by clicking the table headers. Restore the default genomic order by reloading the dataset.
 
 ## Dataset organization
 
