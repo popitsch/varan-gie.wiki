@@ -37,7 +37,7 @@ VARAN **datasets** are organized in **categories** and may contain multiple name
     * "Visible": the genomic regions currently visible in IGV
 * Attribute filters are applied to each interval and filter based on specified thresholds. 
     * Supported operators are "=", ">", "<", ">=", "<=", "!="(not equal), "&&" (bit set), "^^" (bit unset)
-    * All attributes (including custom ones) can be used. Custom attribute are treated as "String" attributes which is why only "=" and "!=" operators should be used for those.
+    * All attributes (including custom ones) can be used. Custom attribute are treated as "Integers" of the threshold value is numeric or as "Strings" otherwise. Be careful wrt. side-effects in mixed-datatype columns. Usage of "=" and "!=" operators should be safe, however.
     * All configured filters are applied sequentially (logical conjunction).
     * Example filters
         * Scope=GENOME, "Chr!=X", "Chr!=Y", "Width>10kb": show all autosomal segments longer than 10kb.
