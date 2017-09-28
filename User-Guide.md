@@ -19,6 +19,7 @@ VARAN **datasets** are organized in **categories** and may contain multiple name
     * Interval widths can be entered using unit multiples such as "10kb", "5mb", "1gb", ...
     * Endpoints can be shifted using "relative coordinates" such as "+1000", "-50"
 * Interval attributes (name, score, strand, color and custom attributes) can be entered in the "Genomic Intervals" table which also supports to set values of multiple selected intervals. _NOTE: to remove a color selection from an interval, close the color selection dialog without pressing one of the buttons_
+* VARAN supports an undo/redo functionality by clicking the respective icons or pressing CTRL-Z/CTRL-Y
 
 ## Custom Annotations
 
@@ -70,8 +71,9 @@ VARAN **datasets** are organized in **categories** and may contain multiple name
 ## Other Functionality / IGV extensions
 
 * "Load session" allows to extend/merge current session which enables users to quickly load multiple igv session in parallel
-* VARAN enables users to add data grids to IGV data tracks. The grid spacing can be configured via the track context menu, grids are always centered on the "mid" value of the configured data range.
-* Overlay track handling: track context menu allows to set windowing function and height for overlay tracks; configured renderer of overlay-tracks is kept when session is saved
+* VARAN enables users to add data grids to IGV data tracks. The grid spacing can be configured via the track context menu, grids are always centered on the "mid" value of the configured data range. 
+    * This enables, e.g., to "shift" the baseline in SNP-array derived LogR tracks
+* Overlay track handling: track context menu allows to set windowing function and height for overlay tracks; configured renderer of overlay-tracks is kept when session is saved.
 * Proper UTF-8 encoding of session XML.
 * VARAN includes several bug fixes of the branched IGV version, see commit logs for details.
 
@@ -90,6 +92,7 @@ The following shortcut key combinations can be used in VARAN (see "About" menu):
 |CTRL-F|Next (downstream) region|
 |CTRL-B|Previous (upstream) region|
 |CTRL-Z|Undo last action|
+|CTRL-Y|Redo last action|
 |CTRL-C|Copy region coordinates|
 |CTRL-H|Show/hide reference lines|
 |CTRL-#|Switch to layer (#=1..9)|
