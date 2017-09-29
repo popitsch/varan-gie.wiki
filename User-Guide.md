@@ -54,11 +54,13 @@ VARAN **datasets** are organized in **categories** and may contain multiple name
 
 ## Interval Import / Export
 
+
 * Intervals can be imported into the current layer via the "Import Intervals" dialog that allows loading text files or copy/pasting interval coordinates from external sources (such as spreadsheets or scientific papers). Intervals can be specified in the compact "chr:start-stop" notation or in a BED-like format separated by tabs. Logical names such as "qter" are also supported (see above).
 * Intervals of one or multiple layers can be exported via the "Export intervals" dialog. VARAN supports export in UCSC's BED format or as tab-separated value (TSV) files that can be loaded into spreadsheet programs such as EXCEL or statistics tools such as R. Interval sets from multiple selected layers will be merged, the output is coordinate sorted, data headers and descriptions are optional.
 
 ## Dataset Import / Export
-
+* When creating a new dataset, users can specify an (optional) BED file containing genomic intervals that will be imported
+* Alternatively, datasets can be created by importing from tab-separated (TSV) files. Users can provide a mapping between the columns in the TSV file and VARAN interval attributes (including custom ones). This enables users to e.g., edit/keep track of additional data created by an upstream bioinformatics pipeline.
 * Datasets can be exported/archived by clicking on the respective disk icon in the datasets table. Datasets will be exported as ZIP files containing all required configuration files for this dataset but not including any genomics data files. ZIP files are usually very small (few kb) and can, e.g., be sent via email.
 * Dataset import can be done via the "Import Datasets" dialog. When importing datasets that were configured ion a different machine, VARAN will
     * Check whether the referenced genome (id) is available in the local IGV instance. If not, users will be asked to select the respective genome id from the list of installed genomes.
