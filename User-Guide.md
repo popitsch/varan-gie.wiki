@@ -32,8 +32,8 @@ VARAN **datasets** are organized in **categories** and may contain multiple name
 ## Interval Linking (experimental)
 
 * Genomic intervals can be "linked" by 
-  ** selecting a "source" interval in the interval table, right-clicking and selecting "Set Link Source..."
-  ** selecting a "target" interval in the interval table, right-clicking and selecting "Link with `interval`..."
+    * selecting a "source" interval in the interval table, right-clicking and selecting "Set Link Source..."
+    * selecting a "target" interval in the interval table, right-clicking and selecting "Link with `interval`..."
 
 ## Interval Table Filtering And Sorting
 
@@ -61,10 +61,10 @@ VARAN **datasets** are organized in **categories** and may contain multiple name
 ## Interval Import / Export
 
 * Intervals can be imported into the current layer via the "Import Intervals" dialog that allows loading text files or copy/pasting interval coordinates from external sources (such as spreadsheets or scientific papers). Supported input formats include:
-  ** The compact "chr:start-stop" notation, e.g., "chr1:10000-20000 `\t` A"
-  ** A BED-like format separated by tabs, e.g.,  "chr1 `\t` 10000 `\t` 20000 `\t` A"
-  ** A BEDPE-like format separated by tabs, e.g.,  "chr1 `\t` 10000 `\t` 20000 `\t` chr2 `\t` 30000 `\t` 40000 `\t` A". The two created intervals will be linked.
-  ** NOTE that logical names such as "qter" are also supported (see above).
+    * The compact "chr:start-stop" notation, e.g., "chr1:10000-20000 `\t` A"
+    * A BED-like format separated by tabs, e.g.,  "chr1 `\t` 10000 `\t` 20000 `\t` A"
+    * A BEDPE-like format separated by tabs, e.g.,  "chr1 `\t` 10000 `\t` 20000 `\t` chr2 `\t` 30000 `\t` 40000 `\t` A". The two created intervals will be linked.
+    *  NOTE that logical names such as "qter" are also supported (see above).
 * Intervals of one or multiple layers can be exported via the "Export intervals" dialog. VARAN supports export in UCSC's BED format or as tab-separated value (TSV) files that can be loaded into spreadsheet programs such as EXCEL or statistics tools such as R. Interval sets from multiple selected layers will be merged, the output is coordinate sorted, data headers and descriptions are optional.
 
 ## Dataset Import / Export
