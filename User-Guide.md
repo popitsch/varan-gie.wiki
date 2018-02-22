@@ -34,6 +34,8 @@ VARAN **datasets** are organized in **categories** and may contain multiple name
 * Genomic intervals can be "linked" by 
     * selecting a "source" interval in the interval table, right-clicking and selecting "Set Link Source..."
     * selecting a "target" interval in the interval table, right-clicking and selecting "Link with `interval`..."
+* Linked intervals will be displayed in "blue" color in the data table. Links can be followed, e.g., by right-clicking the interval and selecting "Show linked source/target"
+* Please note that "links" are independent of the actual genomic intervals that were used to create them, i.e., they will persist even if the respective intervals are removed. A list of links for the currently selected layer are accessible via the "Links/Show Links" menu in the data table.
 
 ## Interval Table Filtering And Sorting
 
