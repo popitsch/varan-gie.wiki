@@ -37,18 +37,22 @@ _Note: Update the -Xmx parameter in the startup shell script to reserve more mem
 * **Interval annotation capabilities**
     * VARAN supports editing of extended BED features such as score, strand and color and arbitrary custom attributes
 
-* **Comprehensive navigational capabilities**
-    * E.g., zoom to intervals/endpoints, forward/back in interval list, etc.
+* **Comprehensive navigation and editing capabilities**
+    * E.g., zoom to intervals/endpoints, extend intervals 5'/3', etc.
+    * Curated intervals can be filtered, sorted and exported.
 
 * **Session management: users can easily switch between different VARAN annotation data sets/versions.**
     * Datasets can be organized in custom categories by the user
 
+* **Support for linked intervals (experimental).**
+    * define directed links between intervals (e.g., regions containing gene fusion breakpoints), e.g., for quick navigation. BEDPE data can be imported.
+    
 * **Export functionalites**
-    * Interval sets can be exporteed in spreadsheet-compatible formats (CSV/TSV) or as UCSC bed tracks
+    * Interval sets can be exported in spreadsheet-compatible formats (CSV/TSV) or as UCSC bed tracks
     * Whole datasets can be exported as zipped "bundles" and exchanged with other researchers (referenced file paths can be mapped to new locations at import)
 
 * **Autosave, versioning and "undo" functionalities**
-
+    * VARAN contains several automatic backup mechanism to prevent data loss when working with very large genomics datasets
 
 ## Example Screenshot
 
@@ -60,12 +64,10 @@ _Note: Update the -Xmx parameter in the startup shell script to reserve more mem
 
 ## Roadmap for next version
 
-* Enable filtering interval lists by name, chrom, etc. + fulltext search/filtering 
-* Improved support for automated interval merging 
-* Improved statistics and overview graphs
+* Improved support for linked genomic intervals2
 * Improve undo to also support interval edits (currently only additions/removals of intervals are tracked)
 * http(s) URI support
 
 ## About
 
-VARAN was developed at the [Children's Cancer Research Institute (CCRI)](http://science.ccri.at/) where we have used it in several projects (e.g., for curating CNV calls coming out of bioinformatics pipelines or for visualizing and editing data in a gene panel project).
+VARAN is being developed at the [Children's Cancer Research Institute (CCRI)](http://science.ccri.at/) where we have used it in several projects (e.g., for curating CNV calls coming out of our bioinformatics pipelines or for visualizing and editing data in a gene panel project).
