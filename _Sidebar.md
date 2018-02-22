@@ -3,7 +3,7 @@
 * [VARAN data model](#datamodel)
 * [Example Screenshot](#example)
 * [Basic Editing Functions](#editing)
-* [Custom Annotations"></a>](#annotations)
+* [Custom Annotations](#annotations)
 * [Interval Linking](#linking)
 * [Table Filtering And Sorting](#filtering)
 * [Dataset organization](#datasets)
