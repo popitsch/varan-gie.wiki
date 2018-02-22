@@ -1,19 +1,16 @@
 
 # VARAN-GIE: An IGV extension for the annotation of genomic intervals
 
-VARAN-GIE (aka "VARAN") is a *branch* of [Broad's popular Integrative Genomics Viewer (IGV)](http://software.broadinstitute.org/software/igv/).
-It *extends* the IGV by adding **functionality to create, edit and annotate sets of genomic intervals**.
+This document describes the basic functionality of VARAN-GIE ("VARAN"), an editing extension to the popular [IGV genome browser](http://software.broadinstitute.org/software/igv/). VARAN extends IGV by adding **functionality to create, edit and annotate sets of genomic intervals**.
 By this, VARAN supports an integrative approach to viewing and annotating large genomic data sets. 
 
-Application scenarios for VARAN-GIE include
+Application scenarios for VARAN include
 * Manual curation of genomic annotations, e.g., gene lists, CNV or SV calls, novel transcripts
 * Merging and curation of multiple BED files
 * De-novo authoring of *multi-layer* interval sets 
 and many more.
 
-This document describes the basic functionality of VARAN-GIE ("VARAN"), an editing extension to the popular IGV genome browser. 
-We recommended to start with the core data model to understand how VARAN organizes its data and then read about the various editing 
-functionality while in parallel trying them out in a running VARAN instance.
+We recommended to first look at the core data model to understand how VARAN organizes its data and then continue reading about the various editing functionality while trying them out in a running VARAN instance in parallel.
 
 ***
 
