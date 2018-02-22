@@ -18,11 +18,7 @@ Application scenarios for VARAN-GIE include
 1. Download and unzip the release archive
 2. Start VARAN-GIE with the respective shell script or by directly running the (executable) JAR file
 
-_Note: Prior installation of IGV is not required as the VARAN-GIE release ZIP will contain IGV + the extension._
-
-_Note: VARAN-GIE will create a subdirectory "gie" in your IGV home directory (usually in ~/igv) where it will store all GIE-related files_
-
-_Note: Update the -Xmx parameter in the startup shell script to reserve more memory for VARAN-GIE_
+_Notes: Prior installation of IGV is not required as the VARAN-GIE release ZIP will contain IGV + the extension. When first started, VARAN-GIE will create a subdirectory "gie" in your IGV home directory (usually ~/igv) where it will store all GIE-related files. If IGV+VARAN-GIE is slow or runs out of memory, consider updating the -Xmx parameter in the startup shell script to reserve more memory for VARAN-GIE_
 
 	
 ## Core Functionality
