@@ -12,7 +12,7 @@ VARAN **datasets** are organized in **categories** and may contain multiple name
 * Intervals can be added/clipped/merged to the currently selected layer by clicking the red/blue/green VARAN icons (or using the keyboard shortcuts) and then clicking directly on loaded IGV tracks to define left and right endpoint. 
 * Intervals of the currently selected layer are displayed in the top panel of IGV an clicking an interval will open a context menu that enables, e.g., the upstream/downstream extension intervals by x bases, editing interval meta-data such as name, score, strand or merging with upstream/downstream intervals.
 * Additionally, VARAN will automatically create a BED-track for each layer of the currently selected dataset version and will display them at the bottom of the IGV track list (red background color).
-* Intervals can also be added/removed by right-clicking intervals in a IGV feature track (e.g., a loaded BED file) and selecting "Add to VARAN...". "Add all visible to VARAN" will add all intervals of this track that are currently visible in IGV.
+* Intervals can also be added/removed by right-clicking intervals in a IGV feature track (e.g., a loaded BED file) and selecting "Add to VARAN...". Selecting "Add all visible to VARAN", for example, will add all intervals of this track that are currently visible in IGV.
 * Interval endpoints or widths can directly be edited in the "Genomic Intervals" table.
     * Values can be directly edited in the table cells. Selecting (including multi-select) and right-clicking rows will display a context menu with additional editing possibilities.
     * Telomeric coordinates can be entered by using the logical names "**pter**" (interpreted as genomic coordinate "0") and "**qter**"(interpreted as chromosome length/rightmost coordinate). 
@@ -28,6 +28,12 @@ VARAN **datasets** are organized in **categories** and may contain multiple name
     * "ATTR [attr]": this will copy values from the [attr] attribute
     * "PRE [prefix]": add a prefix to all values
     * "POST [postfix]": add a postfix to all values
+
+## Interval Linking (experimental)
+
+* Genomic intervals can be "linked" by 
+  ** selecting a "source" interval in the interval table, right-clicking and selecting "Set Link Source..."
+  ** selecting a "target" interval in the interval table, right-clicking and selecting "Link with `interval`..."
 
 ## Interval Table Filtering And Sorting
 
@@ -54,8 +60,11 @@ VARAN **datasets** are organized in **categories** and may contain multiple name
 
 ## Interval Import / Export
 
-
-* Intervals can be imported into the current layer via the "Import Intervals" dialog that allows loading text files or copy/pasting interval coordinates from external sources (such as spreadsheets or scientific papers). Intervals can be specified in the compact "chr:start-stop" notation or in a BED-like format separated by tabs. Logical names such as "qter" are also supported (see above).
+* Intervals can be imported into the current layer via the "Import Intervals" dialog that allows loading text files or copy/pasting interval coordinates from external sources (such as spreadsheets or scientific papers). Supported input formats include:
+  ** The compact "chr:start-stop" notation, e.g., "chr1:10000-20000 `\t` A"
+  ** A BED-like format separated by tabs, e.g.,  "chr1 `\t` 10000 `\t` 20000 `\t` A"
+  ** A BEDPE-like format separated by tabs, e.g.,  "chr1 `\t` 10000 `\t` 20000 `\t` chr2 `\t` 30000 `\t` 40000 `\t` A". The two created intervals will be linked.
+  ** NOTE that logical names such as "qter" are also supported (see above).
 * Intervals of one or multiple layers can be exported via the "Export intervals" dialog. VARAN supports export in UCSC's BED format or as tab-separated value (TSV) files that can be loaded into spreadsheet programs such as EXCEL or statistics tools such as R. Interval sets from multiple selected layers will be merged, the output is coordinate sorted, data headers and descriptions are optional.
 
 ## Dataset Import / Export
