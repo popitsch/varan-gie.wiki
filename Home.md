@@ -1,5 +1,5 @@
 
-# VARAN-GIE: An IGV extension for the annotation of genomic intervals. 
+# VARAN-GIE: An IGV extension for the annotation of genomic intervals
 
 VARAN-GIE (aka "VARAN") is a *branch* of [Broad's popular Integrative Genomics Viewer (IGV)](http://software.broadinstitute.org/software/igv/).
 It *extends* the IGV by adding **functionality to create, edit and annotate sets of genomic intervals**.
@@ -17,10 +17,17 @@ functionality while in parallel trying them out in a running VARAN instance.
 
 ***
 
+## Installation
+
+1. Download and unzip the [release ZIP file](https://github.com/popitsch/varan-gie/releases/)
+2. Start VARAN-GIE with the respective shell script or by directly running the (executable) JAR file
+
+_Notes: Prior installation of IGV is not required as the VARAN-GIE release ZIP will contain IGV + the extension. When first started, VARAN-GIE will create a subdirectory "gie" in your IGV home directory (usually ~/igv) where it will store all GIE-related files. If IGV+VARAN-GIE is slow or runs out of memory, consider updating the -Xmx parameter in the startup shell script to reserve more memory for VARAN-GIE_
+
 ## VARAN data model
 ![VARAN datamodel](https://raw.githubusercontent.com/popitsch/varan-gie/master/gieweb/datamodel.png "VARAN datamodel")
 
-VARAN **datasets** are organized in **categories** and may contain multiple named **versions**. Versions may be associated with arbitrary **custom annotation** fields (key/value pairs) for annotating **genomic intervals** (default attributes include name, score, strand and color as defined in the BED standard). Each dataset version is associated with an arbitrary number of **layers** (there is always one mandatory "main" layer) that contain the actual **genomic intervals**. Intervals in a layer are non-overlapping. Creation of an interval set with overlapping intervals can be achieved by defining multiple layers and merging them when exporting from VARAN. Genomic intervals can be ***linked**, e.g., to represent gene fusion events.
+VARAN **datasets** are organized in **categories** and may contain multiple named **versions**. Versions may be associated with arbitrary **custom annotation** fields (key/value pairs) for annotating **genomic intervals** (default attributes include name, score, strand and color as defined in the BED standard). Each dataset version is associated with an arbitrary number of **layers** (there is always one mandatory "main" layer) that contain the actual **genomic intervals**. Intervals in a layer are non-overlapping. Creation of an interval set with overlapping intervals can be achieved by defining multiple layers and merging them when exporting from VARAN. Genomic intervals can be **linked**, e.g., to represent gene fusion events.
 
 ## Example Screenshot
 
@@ -65,12 +72,12 @@ VARAN **datasets** are organized in **categories** and may contain multiple name
     * "Chr": the currently displayed chromosome
     * "Visible": the genomic regions currently visible in IGV
 * Attribute filters are applied to each interval and filter based on specified thresholds. 
-    * Supported operators are "=", ">", "<", ">=", "<=", "!="(not equal), "&&" (bit set), "^^" (bit unset)
+    * Supported operators are `"=", ">", "<", ">=", "<=", "!="(not equal), "&&" (bit set), "^^" (bit unset)`
     * All attributes (including custom ones) can be used. Custom attribute are treated as "Integers" of the threshold value is numeric or as "Strings" otherwise. Be careful wrt. side-effects in mixed-datatype columns. Usage of "=" and "!=" operators should be safe, however.
     * All configured filters are applied sequentially (logical conjunction).
     * Example filters
-        * Scope=GENOME, "Chr!=X", "Chr!=Y", "Width>10kb": show all autosomal segments longer than 10kb.
-        * Scope=Chromosome, "CN=1": Show all copynumber=1 segments on the currently cisible chromosome (where CN is a custom attribute)
+        * `Scope=GENOME, "Chr!=X", "Chr!=Y", "Width>10kb"`: show all autosomal segments longer than 10kb.
+        * `Scope=Chromosome, "CN=1"`: Show all copynumber=1 segments on the currently cisible chromosome (where CN is a custom attribute)
 * The "Genomic Intervals" table can be sorted by clicking the table headers. Restore the default genomic order by reloading the dataset.
 * Columns can also be rearranged via drag-and-drop which is, e.g., useful to define the column order for copy+pasting from this table to a spreadsheet application.
 
@@ -102,6 +109,10 @@ VARAN **datasets** are organized in **categories** and may contain multiple name
 * The Statistics dialog shows per-chromosome statistics for the currently selected layer. Breakpoint counts are calculated by counting all interval endpoints that are within (0,chrlen) 
 * Here, VARAN displays only the canonical chromosomes for hg19.
 
+## Whole Genome View
+
+* When selecting "Visualize/Whole Genome View" in the data table, a simple whole genome view containing chromosome idiograms and (colored) intervals from all layers will be rendered.
+
 ## Other Functionality / IGV extensions
 
 * "Load session" allows to extend/merge current session which enables users to quickly load multiple igv session in parallel
@@ -131,13 +142,6 @@ The following shortcut key combinations can be used in VARAN (see "About" menu):
 |CTRL-H|Show/hide reference lines|
 |CTRL-#|Switch to layer (#=1..9)|
 
-
-## Installation
-
-1. Download and unzip the release archive
-2. Start VARAN-GIE with the respective shell script or by directly running the (executable) JAR file
-
-_Notes: Prior installation of IGV is not required as the VARAN-GIE release ZIP will contain IGV + the extension. When first started, VARAN-GIE will create a subdirectory "gie" in your IGV home directory (usually ~/igv) where it will store all GIE-related files. If IGV+VARAN-GIE is slow or runs out of memory, consider updating the -Xmx parameter in the startup shell script to reserve more memory for VARAN-GIE_
 
 
 ***
