@@ -14,23 +14,23 @@ We recommended to first look at the core data model to understand how VARAN orga
 
 ***
 
-## Installation
+## Installation<a name="installation"></a>
 
 1. Download and unzip the [release ZIP file](https://github.com/popitsch/varan-gie/releases/)
 2. Start VARAN-GIE with the respective shell script or by directly running the (executable) JAR file
 
 _Notes: Prior installation of IGV is not required as the VARAN-GIE release ZIP will contain IGV + the extension. When first started, VARAN-GIE will create a subdirectory "gie" in your IGV home directory (usually ~/igv) where it will store all GIE-related files. If IGV+VARAN-GIE is slow or runs out of memory, consider updating the -Xmx parameter in the startup shell script to reserve more memory for VARAN-GIE_
 
-## VARAN data model
+## VARAN data model<a name="datamodel"></a>
 ![VARAN datamodel](https://raw.githubusercontent.com/popitsch/varan-gie/master/gieweb/datamodel.png "VARAN datamodel")
 
 VARAN **datasets** are organized in **categories** and may contain multiple named **versions**. Versions may be associated with arbitrary **custom annotation** fields (key/value pairs) for annotating **genomic intervals** (default attributes include name, score, strand and color as defined in the BED standard). Each dataset version is associated with an arbitrary number of **layers** (there is always one mandatory "main" layer) that contain the actual **genomic intervals**. Intervals in a layer are non-overlapping. Creation of an interval set with overlapping intervals can be achieved by defining multiple layers and merging them when exporting from VARAN. Genomic intervals can be **linked**, e.g., to represent gene fusion events.
 
-## Example Screenshot
+## Example Screenshot<a name="example"></a>
 
 ![VARAN core GUI:](https://raw.githubusercontent.com/popitsch/varan-gie/master/gieweb/screenshot1.png "VARAN core GUI")
 
-## Basic Editing Functions
+## Basic Editing Functions<a name="editing"></a>
 
 * Intervals can be added/clipped/merged to the currently selected layer by clicking the red/blue/green VARAN icons (or using the keyboard shortcuts) and then clicking directly on loaded IGV tracks to define left and right endpoint. 
 * Intervals of the currently selected layer are displayed in the top panel of IGV an clicking an interval will open a context menu that enables, e.g., the upstream/downstream extension intervals by x bases, editing interval meta-data such as name, score, strand or merging with upstream/downstream intervals.
@@ -45,7 +45,7 @@ VARAN **datasets** are organized in **categories** and may contain multiple name
 * Interval attributes (name, score, strand, color and custom attributes) can be entered in the "Genomic Intervals" table which also supports to set values of multiple selected intervals. _NOTE: to remove a color selection from an interval, close the color selection dialog without pressing one of the buttons_
 * VARAN supports an undo/redo functionality by clicking the respective icons or pressing CTRL-Z/CTRL-Y
 
-## Custom Annotations
+## Custom Annotations<a name="annotations"></a>
 
 * VARAN intervals can be annotated by arbitrary key/value pairs (custom annotations). Custom annotations are data layer specific. Values are arbitrary strings that can, e.g., later be processed by downstream analysis pipelines. 
 * Values for multiple intervals can be set by selecting them in the intervals table and selecting "Set XXX" from the context menu. Then one may input a fixed value or use on of the following special values:
@@ -53,7 +53,7 @@ VARAN **datasets** are organized in **categories** and may contain multiple name
     * "PRE [prefix]": add a prefix to all values
     * "POST [postfix]": add a postfix to all values
 
-## Interval Linking (experimental)
+## Interval Linking (experimental)<a name="linking"></a>
 
 * Genomic intervals can be "linked" by 
     * selecting a "source" interval in the interval table, right-clicking and selecting "Set Link Source..."
@@ -61,7 +61,7 @@ VARAN **datasets** are organized in **categories** and may contain multiple name
 * Linked intervals will be displayed in "blue" color in the data table. Links can be followed, e.g., by right-clicking the interval and selecting "Show linked source/target"
 * Please note that "links" are independent of the actual genomic intervals that were used to create them, i.e., they will persist even if the respective intervals are removed. A list of links for the currently selected layer are accessible via the "Links/Show Links" menu in the data table.
 
-## Interval Table Filtering And Sorting
+## Interval Table Filtering And Sorting<a name="filtering"></a>
 
 * VARAN supports user-specific filtering of the "Genomic Intervals" table. Filters are specified by clicking the "Filter button" and applied only if the "Filter Intervals" checkbox is checked.
 * The filter "Scope" defines which part of the genome is considered
@@ -78,13 +78,13 @@ VARAN **datasets** are organized in **categories** and may contain multiple name
 * The "Genomic Intervals" table can be sorted by clicking the table headers. Restore the default genomic order by reloading the dataset.
 * Columns can also be rearranged via drag-and-drop which is, e.g., useful to define the column order for copy+pasting from this table to a spreadsheet application.
 
-## Dataset organization
+## Dataset organization<a name="datasets"></a>
 
 * Datasets can be organized in arbitrary "categories", the dataset view can be filtered for these category tags.
 * Dataset versions can be added by clicking the "Add Dataset Version" button which will copy the currently selected one.
 * Datasets and Layers have full-text descriptions that can be attached to exported files (see below)
 
-## Interval Import / Export
+## Interval Import / Export<a name="importexport"></a>
 
 * Intervals can be imported into the current layer via the "Import Intervals" dialog that allows loading text files or copy/pasting interval coordinates from external sources (such as spreadsheets or scientific papers). Supported input formats include:
     * The compact "chr:start-stop" notation, e.g., "chr1:10000-20000 `\t` A"
@@ -93,7 +93,7 @@ VARAN **datasets** are organized in **categories** and may contain multiple name
     *  NOTE that logical names such as "qter" are also supported (see above).
 * Intervals of one or multiple layers can be exported via the "Export intervals" dialog. VARAN supports export in UCSC's BED format or as tab-separated value (TSV) files that can be loaded into spreadsheet programs such as EXCEL or statistics tools such as R. Interval sets from multiple selected layers will be merged, the output is coordinate sorted, data headers and descriptions are optional.
 
-## Dataset Import / Export
+## Dataset Import / Export<a name="datasetimportexport"></a>
 * When creating a new dataset, users can specify an (optional) BED file containing genomic intervals that will be imported
 * Alternatively, datasets can be created by importing from tab-separated (TSV) files. Users can provide a mapping between the columns in the TSV file and VARAN interval attributes (including custom ones). This enables users to e.g., edit/keep track of additional data created by an upstream bioinformatics pipeline.
 * Datasets can be exported/archived by clicking on the respective disk icon in the datasets table. Datasets will be exported as ZIP files containing all required configuration files for this dataset but not including any genomics data files. ZIP files are usually very small (few kb) and can, e.g., be sent via email.
@@ -101,16 +101,16 @@ VARAN **datasets** are organized in **categories** and may contain multiple name
     * Check whether the referenced genome (id) is available in the local IGV instance. If not, users will be asked to select the respective genome id from the list of installed genomes.
     * Check for each referenced data file whether it is accessible on the local system. If there are "broken" links, VARAN will display a dialog that enables users to fix such links either by manually selecting the respective data file on the local system or by using a simple find/replace mechanism to update all broken file paths (an example application is to replace a drive letter in all file paths)
 
-## Interval Statistics
+## Interval Statistics<a name="stats"></a>
 
 * The Statistics dialog shows per-chromosome statistics for the currently selected layer. Breakpoint counts are calculated by counting all interval endpoints that are within (0,chrlen) 
 * Here, VARAN displays only the canonical chromosomes for hg19.
 
-## Whole Genome View
+## Whole Genome View<a name="wgv"></a>
 
 * When selecting "Visualize/Whole Genome View" in the data table, a simple whole genome view containing chromosome idiograms and (colored) intervals from all layers will be rendered.
 
-## Other Functionality / IGV extensions
+## Other Functionality / IGV extensions<a name="other"></a>
 
 * "Load session" allows to extend/merge current session which enables users to quickly load multiple igv session in parallel
 * VARAN enables users to add data grids to IGV data tracks. The grid spacing can be configured via the track context menu, grids are always centered on the "mid" value of the configured data range. 
@@ -120,7 +120,7 @@ VARAN **datasets** are organized in **categories** and may contain multiple name
 * VARAN includes several bug fixes of the branched IGV version, see commit logs for details.
 
 
-## VARAN Key Mappings
+## VARAN Key Mappings<a name="shortcuts"></a>
 
 The following shortcut key combinations can be used in VARAN (see "About" menu):
 
@@ -143,6 +143,6 @@ The following shortcut key combinations can be used in VARAN (see "About" menu):
 
 ***
 
-## About
+## About<a name="about"></a>
 
 VARAN is being developed at the [Children's Cancer Research Institute (CCRI)](http://science.ccri.at/) where we have used it in several projects (e.g., for curating CNV calls coming out of bioinformatics pipelines or for visualizing and editing data in a gene panel project).
