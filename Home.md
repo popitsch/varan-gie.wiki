@@ -32,6 +32,11 @@ VARAN **datasets** are organized in **categories** and may contain multiple name
 
 ![VARAN core GUI:](https://raw.githubusercontent.com/popitsch/varan-gie/master/gieweb/screenshot1.png "VARAN core GUI")
 
+
+You may also click here to access a short youtube introduction video. Please note that this video was created from an earlier (alpha) 
+release of VARAN-GIE and does not cover all functionality / differs slightly in the GUI from the current beta version. 
+[![Introduction video](https://raw.githubusercontent.com/popitsch/varan-gie/master/gieweb/intro-video-screenshot.png)](https://www.youtube.com/watch?v=aBHKEviy9g4&list=PLvayEaZ7ZDgwyUiv5h0ygUTdGVGj_U061)
+
 <a name="editing"></a>
 ## Basic Editing Functions
 
