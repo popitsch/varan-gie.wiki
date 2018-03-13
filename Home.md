@@ -102,8 +102,13 @@ You may also click here to access a short youtube introduction video and see VAR
 * Intervals can be imported into the current layer via the "Import Intervals" dialog that allows loading text files or copy/pasting interval coordinates from external sources (such as spreadsheets or scientific papers). Supported input formats include:
     * The compact "chr:start-stop" notation, e.g., "chr1:10000-20000 `\t` A"
     * A BED-like format separated by tabs, e.g.,  "chr1 `\t` 10000 `\t` 20000 `\t` A"
-    * A BEDPE-like format separated by tabs, e.g.,  "chr1 `\t` 10000 `\t` 20000 `\t` chr2 `\t` 30000 `\t` 40000 `\t` A". The two created intervals will be linked.
-    *  NOTE that logical names such as "qter" are also supported (see above).
+    * A BEDPE-like format separated by tabs, "chr1 `\t` start1`\t` end1 `\t` chr2 `\t` start2 `\t` end2 `\t` name [`\t` score `\t` strand1 `\t` strand2]
+    ** Example: "chr1 `\t` 10000 `\t` 20000 `\t` chr2 `\t` 30000 `\t` 40000 `\t` A `\t` 1.5 `\t` + `\t` -". 
+    ** NOTE that the The two created intervals will be linked and will share the same score (if any).
+    * A "FULL" format that may include custom annotation fields, "chr1 `\t start `\t end `\t width(will be calculated) `\t name `\t score `\t strand `\t color [`\t custom1=val1 `\t custom2=val2 `\t ...]"
+    ** Example: chr1 `\t` 10000 `\t` 20000 `\t` anystring `\t` A `\t` 1.5 `\t` + `\t` 128,128,128 `\t` CUSTOM=5
+    * NOTE that VARAN will try to guess what import format was provided from the first imported entry and will ask in ambiguous cases.
+    * NOTE that logical names such as "qter" are also supported (see above).
 * Intervals of one or multiple layers can be exported via the "Export intervals" dialog. VARAN supports export in UCSC's BED format or as tab-separated value (TSV) files that can be loaded into spreadsheet programs such as EXCEL or statistics tools such as R. Interval sets from multiple selected layers will be merged, the output is coordinate sorted, data headers and descriptions are optional.
 
 <a name="datasetimportexport"></a>
