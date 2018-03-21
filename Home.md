@@ -122,6 +122,15 @@ You may also click here to access a short youtube introduction video and see VAR
     * Check whether the referenced genome (id) is available in the local IGV instance. If not, users will be asked to select the respective genome id from the list of installed genomes.
     * Check for each referenced data file whether it is accessible on the local system. If there are "broken" links, VARAN will display a dialog that enables users to fix such links either by manually selecting the respective data file on the local system or by using a simple find/replace mechanism to update all broken file paths (an example application is to replace a drive letter in all file paths)
 
+![VARAN Collaborative Editing](https://raw.githubusercontent.com/popitsch/varan-gie/master/gieweb/collaborative_editing.png "VARAN Collborative Editing")
+
+In this example scenario, user 1 creates a VARAN dataset by loading various tracks into IGV, carefully configuring various track parameters (such as height, data range or colour) and defining/curating genomic intervals for annotating the shown genomics data [1]. While doing this, VARAN keeps track of track configurations in an IGV session XML file and of genomic intervals in various BED files (one per layer) that are stored in the local file system [2]. The IGV session file contains file references to the actual (large) genomics data files (e.g., BAM) files that are usually stored in a special storage area (e.g., a storage server) [3].  When user 1  exports a dataset, VARAN creates a ZIP file containing only the BED and session files (blue boxes). This (small)  ZIP file can then be transferred to user 2, e.g., per email [4]. When user2 imports this ZIP file, VARAN extracts and stores the respective files in the local user storage. 
+VARAN then checks all referenced file links in the IGV session file and if a path cannot be resolved, the user is asked to fix such “broken” links by providing proper (local) file links [6], see below. Finally, user 2 can load the imported VARAN dataset and look at the genomics data exactly as user1 did when exporting the dataset.
+
+![VARAN Fixing Broken Links](https://raw.githubusercontent.com/popitsch/varan-gie/master/gieweb/fixbrokenlinks.png "VARAN Fixing Broken Links]")
+
+If VARAN detects that some references genomics data files cannot be accessed on the local system, it will ask the user to "fix" such broken links. In the example above, the 4 red files are not accessible on the local system whereas the two green ones are. The user can now "fix" these broken links by either clicking the "Select..." button next to the red file entries and manually selecting a respective file that is accessible from the local system or by find/replacing path names using the "Find/Replace" button. The latter is, for example, useful if both (exporting and importing) users work in the same institution but might have provided different "drive letters" for accessing a common genomics data storage.
+
 <a name="stats"></a>
 ## Interval Statistics
 
@@ -132,6 +141,10 @@ You may also click here to access a short youtube introduction video and see VAR
 ## Whole Genome View
 
 * When selecting "Visualize/Whole Genome View" in the data table, a simple whole genome view containing chromosome idiograms and (colored) intervals from all layers will be rendered.
+
+![VARAN WGV](https://raw.githubusercontent.com/popitsch/varan-gie/master/gieweb/wholegenomeview.png "VARAN WGV")
+
+Whole datasets (i.e., all curated segments from all configured layers) can be visualized in a simple whole-genome view (foreground window) that renders (possibly colored) intervals below chromosome ideograms. This view augments IGV’s built-in whole-genome view (background) by showing only interval data in better resolution which can help to spot and interpret differences between configured layers (highlighted regions).
 
 <a name="other"></a>
 ## Other Functionality / IGV extensions
