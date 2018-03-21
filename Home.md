@@ -99,7 +99,7 @@ You may also click here to access a short youtube introduction video and see VAR
 <a name="importexport"></a>
 ## Interval Import / Export
 
-* Intervals can be imported into the current layer via the "Import Intervals" dialog that allows loading text files or copy/pasting interval coordinates from external sources (such as spreadsheets or scientific papers). Supported input formats include:
+* Intervals can be imported into the current layer via the "Import Intervals" dialog that allows loading BED/TSV files or copy/pasting interval coordinates from external sources (such as spreadsheets or scientific papers). Supported input formats include:
     * The compact "chr:start-stop" notation, e.g., "chr1:10000-20000 `\t` A"
     * A BED-like format separated by tabs, e.g.,  "chr1 `\t` 10000 `\t` 20000 `\t` A"
     * A BEDPE-like format separated by tabs, "chr1 `\t` start1`\t` end1 `\t` chr2 `\t` start2 `\t` end2 `\t` name [`\t` score `\t` strand1 `\t` strand2]
@@ -111,16 +111,25 @@ You may also click here to access a short youtube introduction video and see VAR
         * Example: chr1 `\t` 10000 `\t` 20000 `\t` A `\t` 1.5 `\t` + `\t` 128,128,128 `\t` CUSTOM=5
     * NOTE that VARAN will try to guess what import format was provided from the first imported entry and will ask in ambiguous cases.
     * NOTE that logical names such as "qter" are also supported (see above).
+* Intervals can be loaded from BED or TSV files into this dialog. When a TSV file is selected, users can provide a mapping between column names and interval metadata fields (see example screenshot) below.
 * Intervals of one or multiple layers can be exported via the "Export intervals" dialog. VARAN supports export in UCSC's BED format or as tab-separated value (TSV) files that can be loaded into spreadsheet programs such as EXCEL or statistics tools such as R. Interval sets from multiple selected layers will be merged, the output is coordinate sorted, data headers and descriptions are optional.
+
+### Data import from TSV file
+
+
+![VARAN TSV import](https://raw.githubusercontent.com/popitsch/varan-gie/master/gieweb/tsvimport.png "VARAN TSV import")
+Screenshot demonstrating the import of data from a Tab-separated value (TSV) file which is a common file format for many bioinformatics tools. The imported file is shown in the spreadsheet program on the left. When the user selects this file for import, VARAN shows an import dialog that allows the user to provide a mapping between column headers and interval attributes (including custom attributes). In the depicted example, the user maps, e.g., the „Left“ column to the „Start“ coordinate of the imported intervals. The VARAN data table on the right shows the result of this data import.
 
 <a name="datasetimportexport"></a>
 ## Dataset Import / Export
 * When creating a new dataset, users can specify an (optional) BED file containing genomic intervals that will be imported
-* Alternatively, datasets can be created by importing from tab-separated (TSV) files. Users can provide a mapping between the columns in the TSV file and VARAN interval attributes (including custom ones). This enables users to e.g., edit/keep track of additional data created by an upstream bioinformatics pipeline.
+* Alternatively, datasets can be created by importing from tab-separated (TSV) files. Users can provide a mapping between the columns in the TSV file and VARAN interval attributes (including custom ones). This enables users to e.g., edit/keep track of additional data created by an upstream bioinformatics pipeline (see Interval Import/Export section above).
 * Datasets can be exported/archived by clicking on the respective disk icon in the datasets table. Datasets will be exported as ZIP files containing all required configuration files for this dataset but not including any genomics data files. ZIP files are usually very small (few kb) and can, e.g., be sent via email.
 * Dataset import can be done via the "Import Datasets" dialog. When importing datasets that were configured ion a different machine, VARAN will
     * Check whether the referenced genome (id) is available in the local IGV instance. If not, users will be asked to select the respective genome id from the list of installed genomes.
     * Check for each referenced data file whether it is accessible on the local system. If there are "broken" links, VARAN will display a dialog that enables users to fix such links either by manually selecting the respective data file on the local system or by using a simple find/replace mechanism to update all broken file paths (an example application is to replace a drive letter in all file paths)
+
+### Collaborative Editing Example
 
 ![VARAN Collaborative Editing](https://raw.githubusercontent.com/popitsch/varan-gie/master/gieweb/collaborative_editing.png "VARAN Collborative Editing")
 
