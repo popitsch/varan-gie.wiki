@@ -1,7 +1,4 @@
-
-# VARAN-GIE: An IGV extension for the annotation of genomic intervals
-
-This document describes the basic functionality of VARAN-GIE ("VARAN"), an editing extension to the popular [IGV genome browser](http://software.broadinstitute.org/software/igv/). VARAN extends IGV by adding **functionality to create, edit and annotate sets of genomic intervals**.
+This **user guide** describes the basic functionality of VARAN-GIE ("VARAN"), an editing extension to the popular [IGV genome browser](http://software.broadinstitute.org/software/igv/). VARAN extends IGV by adding **functionality to create, edit and annotate sets of genomic intervals**.
 By this, VARAN supports an integrative approach to viewing and annotating large genomic data sets. 
 
 Application scenarios for VARAN include
