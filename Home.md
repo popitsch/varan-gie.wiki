@@ -18,7 +18,7 @@ We recommended to first look at the core data model to understand how VARAN orga
 1. Download and unzip the [release ZIP file](https://github.com/popitsch/varan-gie/releases/)
 2. Start VARAN-GIE with the respective shell script or by directly running the (executable) JAR file
 
-_Notes: Prior installation of IGV is not required as the VARAN-GIE release ZIP will contain IGV + the extension. When first started, VARAN-GIE will create a subdirectory "gie" in your IGV home directory (usually ~/igv) where it will store all GIE-related files. If IGV+VARAN-GIE is slow or runs out of memory, consider updating the -Xmx parameter in the startup shell script to reserve more memory for VARAN-GIE_
+_Notes: Prior installation of IGV is not required as the VARAN-GIE release ZIP will contain IGV + the extension. When first started, VARAN-GIE will create a subdirectory "gie" in your IGV home directory (usually ~/igv) where it will store all GIE-related files. If IGV+VARAN-GIE is slow or runs out of memory, consider updating the -Xmx parameter in the startup shell script to reserve more memory for VARAN-GIE. Please note that VARAN-GIE is currently not automatically updated when IGV is updated as it was branched from the main IGV development tree._
 
 <a name="datamodel"></a>
 ## VARAN data model
